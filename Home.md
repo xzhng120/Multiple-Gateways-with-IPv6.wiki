@@ -36,15 +36,18 @@ To follow what we have learned in **Routing**. We now need to set up two sides
 * LAN side:     this is all of the on-link hosts at home. They should be in the same prefix and on-link
 * Remote Side:  this is your road warriors (to borrow a term from strongSwan)
 
-The number of available IPv6 addresses is so huge you can practically choose any. but I limit it to fc00::/7 which is Unique-local addresses. It seems to be the equivalent of 10.0.0.0/172.168.0.0/192.168.0.0 in IPv4
+The number of available IPv6 addresses is so huge you can practically choose any, but I limit it to fc00::/7 which is Unique-local addresses. It seems to be the equivalent of 10.0.0.0/172.168.0.0/192.168.0.0 in IPv4
 
 * On the LAN side, I want to assign fc00::/64
 * For road warriors, I want to use  fc01::/64
 
-(Warning: assigning a prefix <64 might not work. I went through a lot of pain to figure this out)
+(Warning: assigning a prefix <64 might not work, because hosts might reject such announcement. I went through a lot of pain to figure this out)
 
+So in the rtadvd.conf, we should have the following
+* :rtprefix="fc01::":rtplen#64:rtltime#900:\
+* :addr="fc00::":prefixlen#64:pinfoflags="la":\
 
-
+For strongSwan, I borrowed a script from the official website.
 
 
 # PF
