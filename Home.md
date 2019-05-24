@@ -23,8 +23,31 @@ Unfortunately there is no proper way of propagating IPv4 gateways to end hosts (
 
 There are a few things you need to know about IPv6 before trying this. They are Router Solicitation/Advertisement and Prefix Information (part of Neighbor Discovery Protocol, which in turn is part of ICMPv6). By the way, I think DHCPv6 is completely useless. It looks like FreeBSD comes with router advertisement daemon pre-installed, so all you need to do is modify /etc/rtadvd.conf and start the service.
 
-# PF
+A router (or gateway) can send out router advertisement with 2 options
+* Routes Information:    what subnets can be reached through this router?
+* Prefix Information:    what prefix should this LAN have?
+
+Note: The prefix information contains some flags, which are, On-link, Autonomous address-configuration(autoconf)
+* If autoconfig is set, hosts that receive such a RA message will auto-generate an IPv6 address within the prefix. (This is also why I think DHCPv6 is pointless)
+* If On-link is set, the hosts also consider all of the peers inside the same prefix directly reachable (Layer2)
+
 # VPN with StrongSwan
+To follow what we have learned in **Routing**. We now need to set up two sides
+* LAN side:     this is all of the on-link hosts at home. They should be in the same prefix and on-link
+* Remote Side:  this is your road warriors (to borrow a term from strongSwan)
+
+The number of available IPv6 addresses is so huge you can practically choose any. but I limit it to fc00::/7 which is Unique-local addresses. It seems to be the equivalent of 10.0.0.0/172.168.0.0/192.168.0.0 in IPv4
+
+On the LAN side, I want to assign fc00::/64
+For road warriors, I want to use  fc01::/64
+
+(Warning: assigning a prefix <64 might not work. I went through a lot of pain to figure this out)
+
+
+
+
+
+# PF
 # Jail
 # IPv6 internet access via tunnel broker
 TBD
