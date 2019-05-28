@@ -7,6 +7,12 @@ I have been running a home FreeBSD server for a few years. My initial choice of 
 My FreeBSD server started out as only a file server and I picked a configuration with limited CPU power (an old 2010 AMD low-power CPU) because it needed to run 24/7.
 
 But over the years I have added additional tasks to the machine. Had I had a more powerful one I would've replaced my crappy home router with the FreeBSD machine.
+##### Table of Contents  
+* [Topology](#Topology)
+* [Traffic splitting](#Traffic-splitting)
+* * [Routing](#Routing)
+* [VPN with StrongSwan](#VPN-with-StrongSwan)
+
 
 # Topology
 ![](https://github.com/xzhng120/Multiple-Gateways-with-IPv6/blob/master/topo.png)
